@@ -2,8 +2,6 @@
 
 Django REST Framework + Vue CRUD project.
 
-> Git diff test: Claude edited this line on 2026-06-04.
-
 ## Current structure
 
 ```text
@@ -65,5 +63,5 @@ npm run dev
 Open:
 
 ```text
-http://localhost:5173
+http://localhost:3000
 ```
