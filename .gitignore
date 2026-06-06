@@ -10,6 +10,10 @@ venv/
 staticfiles/
 media/
 
+# Local services
+.clickhouse/
+logs/
+
 # Node
 node_modules/
 dist/

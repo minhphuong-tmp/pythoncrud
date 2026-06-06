@@ -39,9 +39,54 @@ button {
 
 button {
   cursor: pointer;
-  background: #2563eb;
-  color: white;
-  border-color: #2563eb;
+}
+
+.btn {
+  border: 0;
+  color: #ffffff;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-filter {
+  background: #7c3aed;
+}
+
+.btn-clear {
+  background: #64748b;
+}
+
+.btn-create {
+  background: #16a34a;
+}
+
+.btn-done {
+  background: #0891b2;
+}
+
+.btn-delete {
+  background: #dc2626;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-logout {
+  background: #f97316;
 }
 
 .task-list {
@@ -55,6 +100,12 @@ button {
   gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid #e5e7eb;
+}
+
+.task-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .badge {

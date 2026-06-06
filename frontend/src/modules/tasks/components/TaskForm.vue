@@ -7,7 +7,7 @@
       <option value="doing">Doing</option>
       <option value="done">Done</option>
     </select>
-    <button type="submit">Create</button>
+    <button class="btn btn-create" type="submit">Create</button>
   </form>
 </template>
 

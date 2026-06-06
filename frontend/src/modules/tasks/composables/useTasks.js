@@ -5,15 +5,20 @@ export function useTasks() {
   const tasks = ref([]);
   const loading = ref(false);
   const error = ref(null);
+  const currentParams = ref({});
 
   const normalizeListResponse = (data) => data?.results || data || [];
 
-  const fetchTasks = async (params = {}) => {
+  const cleanParams = (params = {}) =>
+    Object.fromEntries(Object.entries(params).filter(([, value]) => value !== undefined && value !== ""));
+
+  const fetchTasks = async (params = currentParams.value) => {
     loading.value = true;
     error.value = null;
+    currentParams.value = cleanParams(params);
 
     try {
-      const response = await taskService.list(params);
+      const response = await taskService.list(currentParams.value);
       tasks.value = normalizeListResponse(response.data);
     } catch (err) {
       error.value = err;
