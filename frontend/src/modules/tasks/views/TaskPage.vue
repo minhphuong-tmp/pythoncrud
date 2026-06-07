@@ -9,6 +9,8 @@
       <TaskFilter @filter="fetchTasks" />
       <TaskForm @submit="createTask" />
 
+      <TaskAssistant />
+
       <p v-if="loading">Loading...</p>
       <p v-if="error" class="error">Could not load tasks.</p>
 
@@ -23,6 +25,7 @@ import MainLayout from "@/layouts/MainLayout.vue";
 import TaskFilter from "../components/TaskFilter.vue";
 import TaskForm from "../components/TaskForm.vue";
 import TaskList from "../components/TaskList.vue";
+import TaskAssistant from "@/modules/assistant/components/TaskAssistant.vue";
 import { useTasks } from "../composables/useTasks";
 import { useAuth } from "@/modules/auth/composables/useAuth";
 

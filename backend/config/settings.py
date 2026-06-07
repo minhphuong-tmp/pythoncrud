@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "apps.users",
     "apps.tasks",
     "apps.analytics",
+    "apps.assistant",
 ]
 
 MIDDLEWARE = [

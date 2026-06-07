@@ -43,9 +43,11 @@ POST   /api/tasks/
 GET    /api/tasks/:id/
 PATCH  /api/tasks/:id/
 DELETE /api/tasks/:id/
+
+POST   /api/assistant/chat/
 ```
 
-Task APIs require JWT:
+Task and assistant APIs require JWT:
 
 ```http
 Authorization: Bearer <access_token>
@@ -95,6 +97,22 @@ Demo analytics flow:
 Create Task -> task_created event
 Mark Done   -> task_updated event
 Delete      -> task_deleted event
+```
+
+AI assistant demo:
+
+```text
+Task AI Assistant -> Django assistant API -> OpenAI-compatible chat API -> Langfuse trace
+```
+
+To enable real AI responses and Langfuse tracing, add keys to `backend/.env` and restart:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4o-mini
+LANGFUSE_PUBLIC_KEY=your_langfuse_public_key
+LANGFUSE_SECRET_KEY=your_langfuse_secret_key
+LANGFUSE_HOST=https://cloud.langfuse.com
 ```
 
 Check ClickHouse events:
